@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.bremersee</groupId>
+    <artifactId>peregrinus-data-api</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>peregrinus-data-api-typescript</artifactId>
+
+  <name>peregrinus-data-api-typescript</name>
+  <description>Generates TypeScript of Peregrinus Data API and model</description>
+
+  <properties>
+  </properties>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-deploy-plugin</artifactId>
+          <configuration>
+            <skip>true</skip>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+
+    <plugins>
+      <plugin>
+        <groupId>org.openapitools</groupId>
+        <artifactId>openapi-generator-maven-plugin</artifactId>
+        <version>${openapi-generator.version}</version>
+        <executions>
+          <execution>
+            <id>generate-typescript-angular</id>
+            <goals>
+              <goal>generate</goal>
+            </goals>
+            <!-- see https://openapi-generator.tech/docs/generators/typescript-angular/ -->
+            <configuration>
+              <skipValidateSpec>true</skipValidateSpec>
+              <inputSpec>${project.parent.basedir}/src/main/resources/openapi/openapi.yaml</inputSpec>
+              <generatorName>typescript-angular</generatorName>
+              <generateSupportingFiles>true</generateSupportingFiles>
+              <generateApis>true</generateApis>
+              <generateApiTests>true</generateApiTests>
+              <generateApiDocumentation>true</generateApiDocumentation>
+              <generateModels>true</generateModels>
+              <generateModelTests>false</generateModelTests>
+              <generateModelDocumentation>true</generateModelDocumentation>
+              <gitHost>github.com</gitHost>
+              <gitUserId>bremersee</gitUserId>
+              <gitRepoId>peregrinus-data-api</gitRepoId>
+              <output>target/typescript-angular</output>
+              <configOptions>
+                <npmName>@bremersee/peregrinus-data-api-client-angular</npmName>
+                <npmVersion>${project.version}</npmVersion>
+                <snapshot>true</snapshot>
+                <npmRepository>https://npm.eixe.bremersee.org</npmRepository>
+                <licenseName>Apache License, Version 2.0</licenseName>
+                <apiModulePrefix>Peregrinus</apiModulePrefix>
+                <configurationPrefix>Peregrinus</configurationPrefix>
+                <enumNameSuffix>Peregrinus</enumNameSuffix>
+                <modelFileSuffix>Peregrinus</modelFileSuffix>
+                <modelSuffix>Peregrinus</modelSuffix>
+                <serviceFileSuffix>Peregrinus</serviceFileSuffix>
+                <serviceSuffix>Peregrinus</serviceSuffix>
+                <withInterfaces>true</withInterfaces>
+                <supportsES6>true</supportsES6>
+              </configOptions>
+            </configuration>
+          </execution>
+          <execution>
+            <id>generate-typescript-axios</id>
+            <goals>
+              <goal>generate</goal>
+            </goals>
+            <!-- see https://openapi-generator.tech/docs/generators/typescript-axios/ -->
+            <configuration>
+              <skipValidateSpec>true</skipValidateSpec>
+              <inputSpec>${project.parent.basedir}/src/main/resources/openapi/openapi.yaml</inputSpec>
+              <generatorName>typescript-axios</generatorName>
+              <generateSupportingFiles>true</generateSupportingFiles>
+              <generateApis>true</generateApis>
+              <generateApiTests>true</generateApiTests>
+              <generateApiDocumentation>true</generateApiDocumentation>
+              <generateModels>true</generateModels>
+              <generateModelTests>false</generateModelTests>
+              <generateModelDocumentation>true</generateModelDocumentation>
+              <gitHost>github.com</gitHost>
+              <gitUserId>bremersee</gitUserId>
+              <gitRepoId>peregrinus-data-api</gitRepoId>
+              <output>target/typescript-axios</output>
+              <configOptions>
+                <npmName>@bremersee/peregrinus-data-api-client-axios</npmName>
+                <npmVersion>${project.version}</npmVersion>
+                <snapshot>true</snapshot>
+                <npmRepository>https://npm.eixe.bremersee.org</npmRepository>
+                <licenseName>Apache License, Version 2.0</licenseName>
+                <apiPackage>org.bremersee.peregrinus.api</apiPackage>
+                <modelPackage>org.bremersee.peregrinus.model</modelPackage>
+                <withSeparateModelsAndApi>true</withSeparateModelsAndApi>
+                <withInterfaces>true</withInterfaces>
+                <enumNameSuffix>Peregrinus</enumNameSuffix>
+                <supportsES6>true</supportsES6>
+              </configOptions>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+</project>
