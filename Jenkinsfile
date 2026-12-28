@@ -5,9 +5,9 @@ pipeline {
   environment {
     BRANCH_NAME = "${GIT_BRANCH.split("/").size() > 1 ? GIT_BRANCH.split("/")[1] : GIT_BRANCH}"
     TEST = true
-    DEPLOY = true
-    PUBLISH_TS = true
-    SITE = true
+    DEPLOY = false
+    PUBLISH_TS = false
+    SITE = false
     CLEAN = true
   }
   tools {
