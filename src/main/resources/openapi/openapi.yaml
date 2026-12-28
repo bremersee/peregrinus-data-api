@@ -5,7 +5,7 @@ info:
   license:
     name: Apache 2.0
     url: https://www.apache.org/licenses/LICENSE-2.0.html
-  version: 0.0.1-SNAPSHOT
+  version: 0.0.0-SNAPSHOT
   summary: A group manager.
 servers:
 - url: http://localhost:8080
